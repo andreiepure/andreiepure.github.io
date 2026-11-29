@@ -6,7 +6,7 @@ title: Home
 <section class="hero">
   <p class="hero__label">Senior Staff Software Engineer</p>
   <h1 class="hero__name">Andrei Epure</h1>
-  <p class="hero__tagline">I'm a Senior Staff Software Engineer at <a href="https://www.sonarsource.com/">Sonar</a>. I'm a technical leader with experience leading both as an individual contributor and as an engineering manager.</p>
+  <p class="hero__tagline">I'm a Senior Staff Software Engineer at <a href="https://www.sonarsource.com/">Sonar</a>.</p>
   <div class="hero__cta">
     <a class="btn-secondary" href="{{ '/about/' | relative_url }}">👋 About me</a>
     <a class="btn-primary" href="{{ '/impact/' | relative_url }}">💼 Selected work</a>

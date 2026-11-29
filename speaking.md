@@ -7,7 +7,7 @@ description: "Andrei Epure's conference talks on .NET software supply chain secu
 
 <h1>Speaking</h1>
 
-<p class="page-intro">I speak on .NET software supply chain security and developer tooling at conferences across Europe and online. My <a href="https://sessionize.com/andrei-epure/">Sessionize profile</a> has the full list.</p>
+<p class="page-intro">A few years ago, I spoke about .NET software supply chain security and developer tooling at conferences across Europe and online. My <a href="https://sessionize.com/andrei-epure/">Sessionize profile</a> has the full list.</p>
 
 {% assign featured_talks = site.data.talks | where: "featured", true %}
 {% if featured_talks.size > 0 %}
