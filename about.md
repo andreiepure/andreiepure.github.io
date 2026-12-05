@@ -56,7 +56,7 @@ I studied at the [Politehnica University of Bucharest](https://upb.ro/en/) and t
 
 ## Outside work
 
-Orthodox Christian. Husband. Occasional conference speaker.
+Romanian expat in Switzerland. Orthodox Christian. Husband. Occasional conference speaker.
 
 ---
 
