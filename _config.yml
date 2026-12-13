@@ -17,6 +17,10 @@ header_pages:
 
 theme: minima
 
+# the Rust app in server/ is served by its own container, not by Jekyll
+exclude:
+  - server
+
 plugins:
   - jekyll-feed
   - jekyll-seo-tag

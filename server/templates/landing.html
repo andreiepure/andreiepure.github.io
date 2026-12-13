@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andrei Epure</title>
+<style>
+  :root {
+    --bg-0: #0b0e14;
+    --bg-1: #141a26;
+    --ink: #eef1f6;
+    --muted: #9aa4b5;
+    --gold: #d9a441;
+    --violet: #9d8cff;
+    --teal: #3ecf8e;
+    --blue: #5aa2ff;
+    --card: rgba(255, 255, 255, 0.045);
+    --card-border: rgba(255, 255, 255, 0.10);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: radial-gradient(1200px 800px at 50% 42%, var(--bg-1), var(--bg-0) 70%);
+    overflow: hidden;
+  }
+  .stage { position: relative; height: 100vh; width: 100%; }
+  .brand {
+    position: absolute; top: 28px; left: 32px;
+    font-size: 15px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
+  }
+  .lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .lines line {
+    stroke: rgba(255, 255, 255, 0.14);
+    stroke-width: 1.5; stroke-dasharray: 4 7;
+    vector-effect: non-scaling-stroke;
+  }
+  .photo-wrap {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: clamp(220px, 36vmin, 340px); aspect-ratio: 1;
+    border-radius: 50%; padding: 6px;
+    background: conic-gradient(from 210deg, var(--gold), var(--violet), var(--blue), var(--teal), var(--gold));
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+  }
+  .photo-wrap img {
+    display: block; width: 100%; height: 100%; object-fit: cover;
+    border-radius: 50%; border: 6px solid var(--bg-0); background: var(--bg-0);
+  }
+  .node {
+    position: absolute; transform: translate(-50%, -50%);
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    min-width: 160px; padding: 18px 26px;
+    text-decoration: none; text-align: center; color: var(--ink);
+    background: var(--card); border: 1px solid var(--card-border); border-radius: 18px;
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    animation: float 7s ease-in-out infinite;
+  }
+  .node:hover { transform: translate(-50%, -50%) translateY(-6px) scale(1.04); box-shadow: 0 22px 55px rgba(0,0,0,0.5); }
+  .node .icon { font-size: 26px; line-height: 1; }
+  .node .text { display: flex; flex-direction: column; gap: 3px; }
+  .node .name { font-size: 17px; font-weight: 650; letter-spacing: 0.02em; }
+  .node .desc { font-size: 12.5px; color: var(--muted); }
+  .node--art { left: 22%; top: 24%; border-color: rgba(217,164,65,0.35); animation-delay: 0s; }
+  .node--art:hover { border-color: var(--gold); } .node--art .icon { color: var(--gold); }
+  .node--theology { left: 78%; top: 24%; border-color: rgba(157,140,255,0.35); animation-delay: -1.75s; }
+  .node--theology:hover { border-color: var(--violet); } .node--theology .icon { color: var(--violet); }
+  .node--apps { left: 22%; top: 76%; border-color: rgba(62,207,142,0.35); animation-delay: -3.5s; }
+  .node--apps:hover { border-color: var(--teal); } .node--apps .icon { color: var(--teal); }
+  .node--work { left: 78%; top: 76%; border-color: rgba(90,162,255,0.35); animation-delay: -5.25s; }
+  .node--work:hover { border-color: var(--blue); } .node--work .icon { color: var(--blue); }
+  @keyframes float {
+    0%, 100% { transform: translate(-50%, -50%) translateY(0); }
+    50% { transform: translate(-50%, -50%) translateY(-12px); }
+  }
+  @media (max-width: 720px) {
+    body { overflow: auto; }
+    .stage {
+      height: auto; min-height: 100vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 18px; padding: 90px 24px 48px;
+    }
+    .lines { display: none; }
+    .photo-wrap { position: static; transform: none; width: min(62vw, 260px); }
+    .node {
+      position: static; transform: none; animation: none;
+      width: 100%; max-width: 320px; flex-direction: row; justify-content: flex-start;
+      gap: 14px; padding: 14px 18px; text-align: left;
+    }
+    .node:hover { transform: translateY(-3px); }
+  }
+</style>
+</head>
+<body>
+<main class="stage">
+  <span class="brand">Andrei Epure</span>
+
+  <svg class="lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <line x1="50" y1="50" x2="22" y2="24"></line>
+    <line x1="50" y1="50" x2="78" y2="24"></line>
+    <line x1="50" y1="50" x2="22" y2="76"></line>
+    <line x1="50" y1="50" x2="78" y2="76"></line>
+  </svg>
+
+  <div class="photo-wrap">
+    <img src="/assets/landing-photo.png" alt="Portrait of Andrei Epure">
+  </div>
+
+  <a class="node node--art" href="/art/">
+    <span class="icon">🎨</span>
+    <span class="text">
+      <span class="name">Art</span>
+      <span class="desc">my alter ego for creativity — small poems, songs</span>
+    </span>
+  </a>
+
+  <a class="node node--theology" href="/theology/">
+    <span class="icon">☦</span>
+    <span class="text">
+      <span class="name">Theology</span>
+      <span class="desc">studies and music</span>
+    </span>
+  </a>
+
+  <a class="node node--apps" href="/apps/">
+    <span class="icon">📱</span>
+    <span class="text">
+      <span class="name">Apps</span>
+      <span class="desc">personal software</span>
+    </span>
+  </a>
+
+  <a class="node node--work" href="/work">
+    <span class="icon">💼</span>
+    <span class="text">
+      <span class="name">Work</span>
+      <span class="desc">career, speaking, blog</span>
+    </span>
+  </a>
+</main>
+</body>
+</html>

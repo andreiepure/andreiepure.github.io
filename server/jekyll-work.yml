@@ -1,0 +1,3 @@
+# Override used when building the Jekyll site to be served under /work
+# by the Rust app: jekyll build --config _config.yml,server/jekyll-work.yml --destination server/static/work
+baseurl: /work
